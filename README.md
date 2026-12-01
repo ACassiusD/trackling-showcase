@@ -1,57 +1,35 @@
 # Trackling
 
-### A friendly companion for consistent daily routines.
+A daily progress companion for iPhone. Track habits, calories and weight, then see your consistency reflected in an animated pet.
 
-**[Download on the App Store](https://apps.apple.com/ca/app/trackling/id6820161352) · [Technical architecture](ARCHITECTURE.md) · [Privacy policy](https://www.spoonfedbytes.com/on-track-privacy-policy/)**
-
-An iPhone habit and progress app that combines daily check-ins, weight trends, calorie logging and an animated companion. Local tracking works without an account; cloud backup and sharing are optional.
-
-React Native · Expo · TypeScript · Expo Router · Apple native integrations
-
-## At a glance
-
-| | |
-| --- | --- |
-| Product | Daily accountability and personal progress |
-| Platform | iPhone · publicly listed on the App Store |
-| Core engineering | Local persistence, correction history, calendar rules, backup/restore and native adapters |
-| Explore | [Architecture and tradeoffs](ARCHITECTURE.md) |
-
-## See the app
+**[App Store](https://apps.apple.com/ca/app/trackling/id6820161352) · [How it's built](ARCHITECTURE.md) · [Privacy](https://www.spoonfedbytes.com/on-track-privacy-policy/)**
 
 <p>
-  <img src="assets/dashboard.png" alt="Trackling dashboard with daily tasks, calorie logging and weight trend" width="280">
-  <img src="assets/app-store.jpg" alt="Trackling companion and consistency overview — official App Store screenshot" width="280">
+  <img src="assets/dashboard.png" alt="Trackling daily dashboard" width="280">
+  <img src="assets/app-store.jpg" alt="Trackling companion and consistency summary" width="280">
 </p>
 
-*Dashboard screenshot supplied by the app's creator; companion screenshot from the official App Store listing. [See the full App Store gallery](https://apps.apple.com/ca/app/trackling/id6820161352).*
+## The app in 30 seconds
 
-## What you can do
+- **Log your day:** calories, weight, workouts and daily routines.
+- **See your progress:** weight trends, habit history and milestones.
+- **Build consistency:** an animated companion responds to your habits.
+- **Stay in control:** track locally without an account, with optional cloud backup.
 
-- **Check in:** log daily routines, calorie totals and weight.
-- **See progress:** follow trends, consistency and milestones.
-- **Stay motivated:** a companion responds to recent habits without treating missing data as failure.
-- **Keep control:** optional accounts and backups; progress photos remain on the device.
+## Technical overview
 
-## Engineering at a glance
-
-| Area | Design focus |
+| Part | Built with / purpose |
 | --- | --- |
-| Data integrity | Missing observations remain unknown; calorie totals and food-log completeness have separate meanings. Corrections retain revision history. |
-| Local ownership | Tracking state is local, with isolated demo profiles and optional snapshot-based recovery. |
-| Native boundaries | Reviewed Health imports and durable shortcut receipts feed application rules; widgets use progress projections. |
-| Time and reliability | Calendar boundaries, overnight actions, retries and duplicate receipt handling are explicit domain concerns. |
+| App and navigation | React Native, Expo and Expo Router |
+| Tracking logic | TypeScript functions for habits, dates, trends and pet progress |
+| Device storage | AsyncStorage for tracking records; local files for progress photos |
+| Accounts and backup | Supabase authentication and backup snapshots |
+| iPhone features | Health imports, widgets, shortcuts and reminders |
 
-**[Explore the architecture →](ARCHITECTURE.md)** — system diagram, component responsibilities, data flow, tradeoffs and validation boundaries.
+**Engineering focus:** reliable local saves, clear tracking rules, and a shared state that keeps the dashboard and progress views consistent.
 
-## Availability and scope
+[Read the short architecture overview →](ARCHITECTURE.md)
 
-Trackling is publicly available on the App Store. Earlier private engineering notes describe pending native/device checks; those notes are historical and do not establish the validation status of the currently distributed build. This showcase has not independently tested that build.
+---
 
-Photos remain device-local and are excluded from cloud backups. Backup snapshots should not be confused with continuous multi-device sync. Optional AI review availability is not verified. Native features depend on device, OS version and permissions.
-
-Public listing and links reviewed December 1, 2026. Availability can vary by region.
-
-## About this showcase
-
-This is a public portfolio overview of a private-source application. It contains curated documentation and public store imagery, without application source code, user records, credentials, deployment identifiers or private repository links.
+Available on the App Store. This repository showcases the product and technical design; application source remains private. Screenshots: creator-supplied dashboard and official store companion image.
