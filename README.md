@@ -19,9 +19,9 @@ React Native · Expo · TypeScript · Expo Router · Apple native integrations
 
 ## See the app
 
-<a href="https://apps.apple.com/ca/app/trackling/id6820161352"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d3/71/eb/d371eb01-c89b-a101-8ccf-dc1401f70d28/2_appstore.png/300x667bb.webp" alt="Trackling companion and consistency overview — official App Store screenshot" width="280"></a>
+<a href="https://apps.apple.com/ca/app/trackling/id6820161352"><img src="assets/app-store.jpg" alt="Trackling companion and consistency overview — official App Store screenshot" width="280"></a>
 
-*Official App Store screenshot, linked from Apple's public listing. Tap the image to see the full store gallery. Store artwork may change independently of this repository.*
+*Official App Store screenshot, copied from Apple's public listing. Tap the image to see the full store gallery. Store artwork may change independently of this repository.*
 
 ## What you can do
 
