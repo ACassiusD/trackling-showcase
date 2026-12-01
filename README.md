@@ -6,7 +6,7 @@ A daily progress companion for iPhone. Track habits, calories and weight, then s
 
 <p>
   <img src="assets/dashboard.png" alt="Trackling daily dashboard" width="280">
-  <img src="assets/app-store.jpg" alt="Trackling companion and consistency summary" width="280">
+  <img src="assets/companion.png" alt="Trackling companion and consistency summary" width="280">
 </p>
 
 ## Features
@@ -44,4 +44,4 @@ A daily progress companion for iPhone. Track habits, calories and weight, then s
 
 ---
 
-Available on the App Store. This repository showcases the product and technical design; application source remains private. Screenshots: creator-supplied dashboard and official store companion image.
+Available on the App Store. This repository showcases the product and technical design; application source remains private. Screenshots supplied by the app's creator.
