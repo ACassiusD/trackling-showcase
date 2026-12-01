@@ -1,43 +1,45 @@
-# Trackling architecture
+# How Trackling is built
 
-This is a conceptual summary of the implementation described in the private project documentation. It omits deployment identifiers and operational configuration.
+Trackling is a React Native app built with Expo and TypeScript. Tracking records are saved on the device. Supabase adds accounts and backup; iPhone integrations connect the app to system features.
+
+## The main parts
 
 ```mermaid
 flowchart TD
-    UI[React Native screens and Expo Router] --> Domain[Tracking rules and progress calculations]
-    Domain --> Local[Local records and revision history]
-    UI --> Photos[Device-local photo copies]
-    Local --> Backup[Optional authenticated backup snapshots]
-    Backup --> Restore[Preview and confirmed restore]
-    Restore --> Local
-    Apple[Apple native adapters] --> Review[Reviewed imports and durable action receipts]
-    Review --> Domain
-    Local --> Projection[Read-only progress projections]
-    Projection --> Widgets[Widgets and Live Activity]
+    Screens["Screens: Today, Photos, Settings"] --> State["Shared app state"]
+    Rules["TypeScript tracking rules"] --> State
+    State --> Disk["AsyncStorage: saved tracking records"]
+    State --> Views["Charts, daily tasks and companion"]
+    State --> Cloud["Optional Supabase backup"]
+    Native["iPhone integrations"] --> State
 ```
 
-## Responsibilities
-
-| Layer | Responsibility |
+| Part | What it does |
 | --- | --- |
-| Screens | Daily check-ins, progress, photos, goals and settings |
-| Domain logic | Calendar dates, completeness, corrections, trends and consistency |
-| Local persistence | Personal records, durable receipt handling and isolated demo profiles |
-| Photos | Explicit local copy, comparison, export and app-copy deletion |
-| Optional cloud | Authentication, personal-stat backup snapshots and confirmed restore |
-| Native adapters | Health preview/import, shortcuts, reminders and progress projections |
+| **Screens** | Expo Router handles navigation. Reusable React Native components display the dashboard, charts, pet and forms. |
+| **Tracking rules** | TypeScript functions calculate scheduled habits, daily progress, weight trends and pet state. |
+| **Shared state** | A React context gives screens the same records, current date and save operations. |
+| **Local storage** | AsyncStorage persists tracking state as JSON. Progress photos are handled separately as local files. |
+| **Cloud features** | A separate context handles sign-in, backup lists, snapshot validation and restore. |
+| **iPhone features** | Native adapters and dedicated providers connect Health imports, widgets, shortcuts and reminders to the app. |
 
-## Decisions that matter
+## What happens when you save a check-in?
 
-- **Unknown is a real state.** Missing data is preserved as missing; imported calories do not automatically confirm a complete food log.
-- **Corrections are traceable.** Revising a confirmed daily total reopens its completeness check and preserves correction history.
-- **Dates need domain rules.** Calendar boundaries, time zones and overnight reminders affect which day receives an action.
-- **One authority for tracking.** Native shortcuts enqueue durable receipts; native code does not directly edit the app's tracking state. Saved receipt identifiers support duplicate suppression.
-- **Projections stay limited.** Widgets show saved progress and link back to the app. Their refresh timing is controlled by iOS.
-- **Recovery is deliberate.** Backup restore is previewed and confirmed. Photo storage remains device-local.
+1. The screen submits a change to the shared app state.
+2. The change joins a save queue so overlapping updates run in order.
+3. Tracking and pet rules produce the next state.
+4. The app writes that state to AsyncStorage.
+5. After the write succeeds, React updates the dashboard, charts and companion. A failed save reports an error instead of applying the change.
 
-## Validation boundary
+## Why this structure?
 
-The app has a verified public App Store listing. The engineering validation notes below describe the reviewed source documentation, not a current audit of the distributed release.
+- **One set of records:** screens read shared state, so each view does not maintain its own version of progress.
+- **Logic outside screens:** calculations can be tested without rendering the UI.
+- **Local tracking:** basic check-ins do not need a network connection or account.
+- **Separate integrations:** cloud and native behavior have their own providers rather than being embedded in every screen.
 
-The project documents type checking, linting, domain/contract tests, JavaScript exports and native project generation. Native generation is not proof of Swift compilation or hardware behavior. The reviewed notes identified device verification work for Apple permissions, delivery timing, widgets, shortcuts, photos and account recovery; its current completion status was not independently audited. No reliability, security certification or performance benchmark is asserted by this summary.
+## Backup is separate from everyday saving
+
+Everyday edits save locally. Cloud backup stores validated snapshots under the signed-in account; restore passes through the app's restore flow. Progress photo files remain on the device.
+
+*Based on the current private source structure and save implementation reviewed December 1, 2026. This overview describes the code organization, rather than certifying every feature in the distributed build.*
