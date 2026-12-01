@@ -1,49 +1,56 @@
 # Trackling
 
-### Daily accountability, with a companion that reflects consistency.
+### A friendly companion for consistent daily routines.
 
-Trackling is an iPhone-first habit and progress app built with React Native, Expo and TypeScript. It brings daily check-ins, weight trends, calorie totals and private progress photos into one place, with an animated companion that responds to recent consistency.
+**[Download on the App Store](https://apps.apple.com/ca/app/trackling/id6820161352) · [Developer website](https://www.spoonfedbytes.com/) · [Technical architecture](ARCHITECTURE.md) · [Privacy policy](https://www.spoonfedbytes.com/on-track-privacy-policy/)**
 
-This repository is a public portfolio showcase. Application source code remains private.
+An iPhone habit and progress app that combines daily check-ins, weight trends, calorie logging and an animated companion. Local tracking works without an account; cloud backup and sharing are optional.
 
-## Product experience
+React Native · Expo · TypeScript · Expo Router · Apple native integrations
 
-- **Daily accountability:** record workouts, creatine, food logging, weight and calorie-target completion.
-- **Meaningful progress:** view weight trends, measured-day coverage and consistency over time. Missing observations remain unknown rather than becoming false successes or failures.
-- **A motivating companion:** animated reactions, recent-consistency moods, selectable themes and reduced-motion support.
-- **Private progress photos:** local copies, timeline review and side-by-side comparisons, with explicit export and deletion controls.
-- **User-controlled reminders:** weekday/weekend preferences, snooze and intentional handling of overnight check-ins.
-- **Optional account backup:** preview a recovery snapshot before restoring it; local tracking does not require an account.
+## At a glance
 
-## Engineering highlights
+| | |
+| --- | --- |
+| Product | Daily accountability and personal progress |
+| Platform | iPhone · publicly listed on the App Store |
+| Core engineering | Local persistence, correction history, calendar rules, backup/restore and native adapters |
+| Explore | [Architecture and tradeoffs](ARCHITECTURE.md) |
 
-**Honest data semantics.** A calorie total does not prove a complete food log. Imported values, manual confirmation and later corrections have distinct meanings, with revision history retained.
+## See the app
 
-**Local ownership and recovery.** Daily tracking works locally. Optional backups are snapshots with previewed restore and conflict handling. Demo profiles are isolated from personal records.
+<a href="https://apps.apple.com/ca/app/trackling/id6820161352"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d3/71/eb/d371eb01-c89b-a101-8ccf-dc1401f70d28/2_appstore.png/300x667bb.webp" alt="Trackling companion and consistency overview — official App Store screenshot" width="280"></a>
 
-**Native integration boundaries.** Apple integrations use explicit availability checks and native adapters. Shortcut receipts are designed to avoid applying the same action twice after retries or interrupted acknowledgement.
+*Official App Store screenshot, linked from Apple's public listing. Tap the image to see the full store gallery. Store artwork may change independently of this repository.*
 
-## Technology
+## What you can do
 
-React Native · Expo · Expo Router · TypeScript · local persistence · optional Supabase authentication and backup · native Apple integrations
+- **Check in:** log daily routines, calorie totals and weight.
+- **See progress:** follow trends, consistency and milestones.
+- **Stay motivated:** a companion responds to recent habits without treating missing data as failure.
+- **Keep control:** optional accounts and backups; progress photos remain on the device.
 
-See [Architecture](ARCHITECTURE.md) for the system overview and key tradeoffs.
+## Engineering at a glance
 
-## Status and limitations
+| Area | Design focus |
+| --- | --- |
+| Data integrity | Missing observations remain unknown; calorie totals and food-log completeness have separate meanings. Corrections retain revision history. |
+| Local ownership | Tracking state is local, with isolated demo profiles and optional snapshot-based recovery. |
+| Native boundaries | Reviewed Health imports and durable shortcut receipts feed application rules; widgets use progress projections. |
+| Time and reliability | Calendar boundaries, overnight actions, retries and duplicate receipt handling are explicit domain concerns. |
 
-Reviewed December 1, 2026. The source README identifies this as an implemented application awaiting native/device validation, **not a device-tested release**. No GitHub releases were present when checked. Public App Store availability has not been verified, so no download link is provided.
+**[Explore the architecture →](ARCHITECTURE.md)** — system diagram, component responsibilities, data flow, tradeoffs and validation boundaries.
 
-- HealthKit read/import, widgets, Siri shortcuts, Live Activities and one-off AlarmKit alerts have implementation source, but require native compilation, provisioning and physical-device verification before being described as production-ready.
-- Health reads are reviewed snapshots, not automatic background synchronization.
-- Account backup excludes photos and is not continuous multi-device sync.
-- Local records and photo copies are app-private but are not separately encrypted.
-- Optional AI review is disabled pending server configuration; this showcase does not claim active AI coaching.
-- Source documentation records JavaScript checks and domain tests. Those historical results were not rerun for this showcase and do not establish native runtime behavior.
+## Availability and scope
 
-## Screenshots
+Trackling is publicly available on the App Store. Earlier private engineering notes describe pending native/device checks; those notes are historical and do not establish the validation status of the currently distributed build. This showcase has not independently tested that build.
 
-No verified production demo screenshots were identified in the reviewed source tree. Design references are illustrative, so they are not presented here as application captures.
+Photos remain device-local and are excluded from cloud backups. Backup snapshots should not be confused with continuous multi-device sync. Optional AI review availability is not verified. Native features depend on device, OS version and permissions.
 
-## About this repository
+The App Store listing links to the developer's privacy page on Spoonfed Bytes. A separate Trackling marketing website is not listed; the developer website link above is labeled accordingly.
 
-This showcase contains a curated product description and a high-level architecture summary. It includes no application source, user records, deployment configuration or private repository links.
+Public listing and links reviewed December 1, 2026. Availability can vary by region.
+
+## About this showcase
+
+This is a public portfolio overview of a private-source application. It contains curated documentation and public store imagery, without application source code, user records, credentials, deployment identifiers or private repository links.
