@@ -38,4 +38,6 @@ flowchart TD
 
 ## Validation boundary
 
-The project documents type checking, linting, domain/contract tests, JavaScript exports and native project generation. Native generation is not proof of Swift compilation or hardware behavior. Apple permissions, delivery timing, widgets, shortcuts, photos and account recovery still require device verification. No reliability, security certification or performance benchmark is asserted by this summary.
+The app has a verified public App Store listing. The engineering validation notes below describe the reviewed source documentation, not a current audit of the distributed release.
+
+The project documents type checking, linting, domain/contract tests, JavaScript exports and native project generation. Native generation is not proof of Swift compilation or hardware behavior. The reviewed notes identified device verification work for Apple permissions, delivery timing, widgets, shortcuts, photos and account recovery; its current completion status was not independently audited. No reliability, security certification or performance benchmark is asserted by this summary.
