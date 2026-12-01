@@ -19,9 +19,12 @@ React Native · Expo · TypeScript · Expo Router · Apple native integrations
 
 ## See the app
 
-<a href="https://apps.apple.com/ca/app/trackling/id6820161352"><img src="assets/app-store.jpg" alt="Trackling companion and consistency overview — official App Store screenshot" width="280"></a>
+<p>
+  <img src="assets/dashboard.png" alt="Trackling dashboard with daily tasks, calorie logging and weight trend" width="280">
+  <img src="assets/app-store.jpg" alt="Trackling companion and consistency overview — official App Store screenshot" width="280">
+</p>
 
-*Official App Store screenshot, copied from Apple's public listing. Tap the image to see the full store gallery. Store artwork may change independently of this repository.*
+*Dashboard screenshot supplied by the app's creator; companion screenshot from the official App Store listing. [See the full App Store gallery](https://apps.apple.com/ca/app/trackling/id6820161352).*
 
 ## What you can do
 
