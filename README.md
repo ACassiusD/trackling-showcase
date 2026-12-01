@@ -2,7 +2,7 @@
 
 ### A friendly companion for consistent daily routines.
 
-**[Download on the App Store](https://apps.apple.com/ca/app/trackling/id6820161352) · [Developer website](https://www.spoonfedbytes.com/) · [Technical architecture](ARCHITECTURE.md) · [Privacy policy](https://www.spoonfedbytes.com/on-track-privacy-policy/)**
+**[Download on the App Store](https://apps.apple.com/ca/app/trackling/id6820161352) · [Technical architecture](ARCHITECTURE.md) · [Privacy policy](https://www.spoonfedbytes.com/on-track-privacy-policy/)**
 
 An iPhone habit and progress app that combines daily check-ins, weight trends, calorie logging and an animated companion. Local tracking works without an account; cloud backup and sharing are optional.
 
@@ -49,8 +49,6 @@ React Native · Expo · TypeScript · Expo Router · Apple native integrations
 Trackling is publicly available on the App Store. Earlier private engineering notes describe pending native/device checks; those notes are historical and do not establish the validation status of the currently distributed build. This showcase has not independently tested that build.
 
 Photos remain device-local and are excluded from cloud backups. Backup snapshots should not be confused with continuous multi-device sync. Optional AI review availability is not verified. Native features depend on device, OS version and permissions.
-
-The App Store listing links to the developer's privacy page on Spoonfed Bytes. A separate Trackling marketing website is not listed; the developer website link above is labeled accordingly.
 
 Public listing and links reviewed December 1, 2026. Availability can vary by region.
 
