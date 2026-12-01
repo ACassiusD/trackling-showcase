@@ -1,5 +1,7 @@
 # How Trackling is built
 
+[Project overview](README.md) · [Engineering notes](ENGINEERING.md)
+
 Trackling is a React Native app built with Expo and TypeScript. Tracking records are saved on the device. Supabase adds accounts and backup; iPhone integrations connect the app to system features.
 
 ## The main parts
