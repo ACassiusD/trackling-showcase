@@ -9,7 +9,7 @@ A daily progress companion for iPhone. Track habits, calories and weight, then s
   <img src="assets/app-store.jpg" alt="Trackling companion and consistency summary" width="280">
 </p>
 
-## The app in 30 seconds
+## Features
 
 - **Log your day:** calories, weight, workouts and daily routines.
 - **See your progress:** weight trends, habit history and milestones.
